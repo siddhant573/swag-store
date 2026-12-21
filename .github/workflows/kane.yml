@@ -46,12 +46,11 @@ jobs:
           persist-credentials: false
       - name: kane-cli
         id: kane
-        uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@9650625778dca1d3f3362cabd2c824f6e3ac6697 # pinned commit
+        uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@kane-cli-pr-v1
         with:
           phase: run
           username: ${{ secrets.LT_USERNAME }}
           access-key: ${{ secrets.LT_ACCESS_KEY }}
-          converse-url: ${{ vars.KANE_CONVERSE_URL }}
           kane-cli: ${{ vars.KANE_CLI_CMD }}
           kane-env: ${{ vars.KANE_ENV || 'prod' }}
           impact-base-url: ${{ vars.KANE_IMPACT_BASE_URL }}
@@ -76,12 +75,11 @@ jobs:
           retention-days: 30
       - name: kane-cli report
         if: always()
-        uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@9650625778dca1d3f3362cabd2c824f6e3ac6697 # pinned commit
+        uses: LambdaTest/kane-cli/integrations/github-action/kane-cli-pr@kane-cli-pr-v1
         with:
           phase: report
           username: ${{ secrets.LT_USERNAME }}
           access-key: ${{ secrets.LT_ACCESS_KEY }}
-          converse-url: ${{ vars.KANE_CONVERSE_URL }}
           kane-cli: ${{ vars.KANE_CLI_CMD }}
           kane-env: ${{ vars.KANE_ENV || 'prod' }}
           artifact-id: ${{ steps.evidence.outputs.artifact-id }}
